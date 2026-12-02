@@ -117,3 +117,43 @@
     if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { content_name: offer || location.pathname });
   }, true);
 })();
+
+// Home: "Le parcours de l'eau" (scroll story). Without JS the glass shows clean water and the steps read as a list.
+(function () {
+  var sec = document.getElementById('parcours');
+  if (!sec) return;
+  var steps = [].slice.call(sec.querySelectorAll('.wp-step'));
+  var water = sec.querySelector('.wp-water');
+  var pts = [].slice.call(sec.querySelectorAll('.wp-pt'));
+  var now = sec.querySelector('.wp-now-n');
+  var rail = [].slice.call(sec.querySelectorAll('.wp-rail li'));
+  var nav = document.querySelector('.nav');
+  // water colour at each step: muddy -> clear
+  var stops = [[143,109,63],[168,147,102],[176,178,140],[196,224,232],[214,236,250],[220,239,255]];
+  function mix(a, b, t) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }); }
+  var ticking = false;
+  function update() {
+    ticking = false;
+    if (nav) sec.style.setProperty('--navh', nav.offsetHeight + 'px');
+    // f = which step sits at the reading line (0.5 of the screen), as a fraction between step centres
+    var mid = window.innerHeight * 0.5, c0 = [], f = 0;
+    steps.forEach(function (st) { var r = st.getBoundingClientRect(); c0.push(r.top + r.height / 2); });
+    if (mid >= c0[c0.length - 1]) f = steps.length - 1;
+    else for (var i = 0; i < c0.length - 1; i++) {
+      if (mid >= c0[i] && mid < c0[i + 1]) { f = i + (mid - c0[i]) / (c0[i + 1] - c0[i]); break; }
+    }
+    var k = Math.floor(f), c = mix(stops[k], stops[Math.min(k + 1, stops.length - 1)], f - k);
+    water.style.fill = 'rgb(' + c.join(',') + ')';
+    pts.forEach(function (g) {
+      var out = +g.getAttribute('data-out');
+      g.style.opacity = Math.max(0, Math.min(1, (out - f) / 0.7));
+    });
+    var idx = Math.round(f);
+    now.textContent = steps[idx].getAttribute('data-label');
+    rail.forEach(function (li, j) { li.classList.toggle('on', j < idx); });
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  update();
+})();
