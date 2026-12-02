@@ -543,20 +543,47 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 }
 @media(prefers-reduced-motion:reduce){.wp-water,.wp-pt,.wp-rail li{transition:none}}
 
-/* Steps with a 2x2 photo grid (Particuliers) */
-.how{display:grid;gap:28px;grid-template-areas:"h" "g" "s"}
-.how-text{display:contents}
-.how h2{grid-area:h}
-.how-grid{grid-area:g}
-.how .steps{grid-area:s;grid-template-columns:1fr;gap:22px;margin-top:0}
-.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
-.how-grid figure{position:relative;margin:0}
-.how-grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px}
-.how-n{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:var(--card);color:var(--accent);font-family:var(--display);font-weight:700;font-size:1rem;display:grid;place-items:center;line-height:1}
-@media(min-width:900px){
-  .how{grid-template-columns:2fr 3fr;grid-template-areas:"h g" "s g";column-gap:56px;row-gap:28px;align-items:start}
-  .how h2{align-self:end}
-  .how .steps{gap:26px}
-  .how-grid{gap:10px}
-  .how-n{right:12px;bottom:12px;width:36px;height:36px;font-size:1.1rem}
+/* Steps: 3 photos in a row, text under each (Oasly-inspired) */
+.how3{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:36px}
+.how3 figure{margin:0 0 16px}
+.how3 img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.how3-t{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.how3-n{flex:none;width:38px;height:38px;border:2px solid var(--accent);border-radius:50%;color:var(--accent);font-family:var(--display);font-weight:600;font-size:1.1rem;line-height:1;display:grid;place-items:center}
+.how3 h3{font-size:1.3rem;line-height:1.2}
+.how3 p{color:var(--muted);font-size:.98rem;max-width:38ch}
+@media(min-width:768px){.how3{grid-template-columns:repeat(3,1fr);gap:24px}.how3 img{aspect-ratio:1}}
+@media(min-width:1024px){.how3{gap:36px;margin-top:40px}}
+
+/* Price chooser on each machine card (pure CSS radios, works without JS) */
+.offer{position:relative;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.o-in{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.o-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:999px;padding:4px;gap:4px}
+.o-tabs label,.o-subs label{display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer;font-weight:600;font-size:.92rem;text-align:center;line-height:1.15;padding:4px 6px;transition:background .15s,color .15s}
+.o-tabs label{border-radius:999px;color:var(--ink)}
+.o-subs{display:none;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.o-subs label{border:1px solid var(--line);border-radius:10px;color:var(--muted);font-weight:500;font-size:.88rem;background:#fff}
+.o-p{display:none;margin-top:14px}
+.o-price{margin:0;line-height:1.15}
+.o-price b{font-family:var(--display);font-weight:600;font-size:1.6rem;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.o-price span{display:block;font-size:.9rem;color:var(--muted);margin-top:2px}
+.o-note{font-size:.88rem;color:var(--muted);line-height:1.45;margin:8px 0 14px}
+.offer .btn{width:100%;margin-top:0}
+.o-am:checked~.o-sub-abo,.o-aa:checked~.o-sub-abo,.o-ap:checked~.o-sub-achat,.o-as:checked~.o-sub-achat{display:grid}
+.o-am:checked~.o-p-am,.o-aa:checked~.o-p-aa,.o-ap:checked~.o-p-ap,.o-as:checked~.o-p-as{display:block}
+.o-am:checked~.o-tabs .t-abo,.o-aa:checked~.o-tabs .t-abo,.o-ap:checked~.o-tabs .t-achat,.o-as:checked~.o-tabs .t-achat{background:var(--accent);color:#fff}
+.o-am:checked~.o-sub-abo .s-am,.o-aa:checked~.o-sub-abo .s-aa,.o-ap:checked~.o-sub-achat .s-ap,.o-as:checked~.o-sub-achat .s-as{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.o-am:focus-visible~.o-sub-abo .s-am,.o-aa:focus-visible~.o-sub-abo .s-aa,.o-ap:focus-visible~.o-sub-achat .s-ap,.o-as:focus-visible~.o-sub-achat .s-as{outline:2px solid var(--accent);outline-offset:2px}
+@media(hover:hover){.o-tabs label:hover{color:var(--accent)}.o-subs label:hover{border-color:var(--accent)}}
+@media(max-width:767px){
+  .offer{padding-top:10px}
+  .o-tabs label,.o-subs label{font-size:.8rem;padding:4px 2px}
+  .o-price b{font-size:1.2rem}
+  .o-price span{font-size:.78rem}
+  .o-note{font-size:.78rem;margin:6px 0 10px}
 }
+.offer-solo{max-width:420px;margin-top:22px}
+.offer-solo .offer{border-top:0;padding-top:0}
+.offer-solo .o-tabs label,.offer-solo .o-subs label{font-size:.95rem}
+.offer-solo .o-price b{font-size:2rem}
+.offer-solo .o-price span{font-size:.92rem}
+.offer-solo .o-note{font-size:.95rem}
