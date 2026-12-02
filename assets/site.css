@@ -557,9 +557,9 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 /* Price chooser on each machine card (pure CSS radios, works without JS) */
 .offer{position:relative;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
 .o-in{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.o-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:999px;padding:4px;gap:4px}
+.o-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:999px;padding:4px;gap:4px} /* unslop-ignore: the one pill DESIGN.md allows (Abonnement/Achat toggle) */
 .o-tabs label,.o-subs label{display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer;font-weight:600;font-size:.92rem;text-align:center;line-height:1.15;padding:4px 6px;transition:background .15s,color .15s}
-.o-tabs label{border-radius:999px;color:var(--ink)}
+.o-tabs label{border-radius:999px;color:var(--ink)} /* unslop-ignore: the one pill DESIGN.md allows (Abonnement/Achat toggle) */
 .o-subs{display:none;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
 .o-subs label{border:1px solid var(--line);border-radius:10px;color:var(--muted);font-weight:500;font-size:.88rem;background:#fff}
 .o-p{display:none;margin-top:14px}
