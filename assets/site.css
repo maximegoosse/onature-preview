@@ -542,3 +542,21 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
   .js .wp-step{min-height:70vh}
 }
 @media(prefers-reduced-motion:reduce){.wp-water,.wp-pt,.wp-rail li{transition:none}}
+
+/* Steps with a 2x2 photo grid (Particuliers) */
+.how{display:grid;gap:28px;grid-template-areas:"h" "g" "s"}
+.how-text{display:contents}
+.how h2{grid-area:h}
+.how-grid{grid-area:g}
+.how .steps{grid-area:s;grid-template-columns:1fr;gap:22px;margin-top:0}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.how-grid figure{position:relative;margin:0}
+.how-grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.how-n{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:var(--card);color:var(--accent);font-family:var(--display);font-weight:700;font-size:1rem;display:grid;place-items:center;line-height:1}
+@media(min-width:900px){
+  .how{grid-template-columns:2fr 3fr;grid-template-areas:"h g" "s g";column-gap:56px;row-gap:28px;align-items:start}
+  .how h2{align-self:end}
+  .how .steps{gap:26px}
+  .how-grid{gap:10px}
+  .how-n{right:12px;bottom:12px;width:36px;height:36px;font-size:1.1rem}
+}
