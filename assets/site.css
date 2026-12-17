@@ -640,3 +640,18 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 @media(min-width:900px){.pdp-grid{grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}.pdp-info{padding-top:8px}.pdp{padding:26px 0 80px}.pdp-sec{padding:80px 0}}
 /* tap targets ≥44px (DESIGN §7) on the new cards and product pages */
 .mcard .pk-tabs label,.pdp-buy .pk-tabs label{min-height:44px;display:flex;align-items:center;justify-content:center}
+
+/* ── reviews on product pages (Jade 2026-12-17). Fictional ones only exist on the test link (staging.py) ── */
+.rv-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:6px 0 22px}
+.rv-score{font-family:var(--display);font-weight:600;font-size:2.4rem;letter-spacing:-.02em;line-height:1}
+.rv-stars{color:#e0a526;letter-spacing:2px;font-size:1.05rem}
+.rv-stars .off{color:var(--line)}
+.rv-count{color:var(--muted);font-size:.92rem}
+.rv-list{display:grid;gap:14px}
+@media(min-width:768px){.rv-list{grid-template-columns:repeat(3,1fr)}}
+.rv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.rv p{margin:0;font-size:.98rem;line-height:1.5}
+.rv-who{margin-top:auto;font-size:.86rem;color:var(--muted)}
+.rv-who b{color:var(--ink);font-weight:600}
+.rv-tag{align-self:flex-start;font-size:.72rem;font-weight:700;color:#c85a3a;border:1px solid #c85a3a;border-radius:6px;padding:2px 7px}
+@media(min-width:900px){#avis .pdp-body{max-width:none}}
