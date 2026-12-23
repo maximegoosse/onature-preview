@@ -705,3 +705,7 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 @media(max-width:359px){.clair{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.clair-btn{width:100%}}
 @media(min-width:900px){.clair-head{display:flex;justify-content:space-between;align-items:baseline;gap:30px}.clair{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:30px 0 30px}.clair li{padding:30px 24px 32px}.clair strong{font-size:2.35rem}.clair h3{font-size:1.05rem;margin:8px 0 14px}.clair p{font-size:1rem}}
+
+/* Two cards side by side on phones: purchase prices up to 7 digits and the toggle stay inside the card */
+@media(min-width:360px) and (max-width:430px){.mcard .mach-price b{font-size:1.02rem;letter-spacing:-.02em}.mcard .pk-tabs{width:100%;min-width:0}.mcard .pk-tabs label{padding-left:2px;padding-right:2px;min-width:0}}
+@media(min-width:360px) and (max-width:389px){.mcard .pk-tabs label{font-size:.72rem;letter-spacing:-.02em}}
