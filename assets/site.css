@@ -709,3 +709,7 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 /* Two cards side by side on phones: purchase prices up to 7 digits and the toggle stay inside the card */
 @media(min-width:360px) and (max-width:430px){.mcard .mach-price b{font-size:1.02rem;letter-spacing:-.02em}.mcard .pk-tabs{width:100%;min-width:0}.mcard .pk-tabs label{padding-left:2px;padding-right:2px;min-width:0}}
 @media(min-width:360px) and (max-width:389px){.mcard .pk-tabs label{font-size:.72rem;letter-spacing:-.02em}}
+
+/* Product descriptions */
+.pdp-body .pdp-lead{font-size:1.2rem;font-weight:600;line-height:1.4;color:var(--ink);margin:0 0 14px}
+#description .pdp-body>p:not(.pdp-lead){margin:0 0 12px;line-height:1.6}
