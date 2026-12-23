@@ -668,3 +668,30 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 .foot-pay p{display:flex;flex-wrap:wrap;align-items:center;gap:8px 9px;max-width:none}
 .foot-pay .pay-m{color:#fff}
 .zones{margin-top:26px}
+
+/* ── Phone pass 2026-12-23 (90 % of visitors are on a phone) ── */
+@media(max-width:767px){
+  /* the 5 menu entries always fit, down to 320px: nothing hidden at the edge */
+  .nav-top{padding-top:8px}
+  .cats{justify-content:space-between;gap:0;margin:0 -8px;padding:0 0 2px;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .cats a{padding:10px clamp(3px,1.6vw,8px);font-size:clamp(.8rem,3.75vw,.95rem)}
+  /* last hero line never runs into the photo */
+  .hero-text>.hero-proof:last-child{margin-bottom:44px}
+  .mcard .pk-tabs label{font-size:.82rem;padding:7px 2px}
+  .pdp-colors,.swatches{font-size:.84rem}
+  .mach .badge,.rv-tag{font-size:.78rem}
+  .js .wp-step{min-height:42vh;padding:32px 0}
+}
+@media(max-width:600px){.mcard .pk-tabs{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);padding:2px}}
+@media(max-width:389px){.mcard .pk-tabs label{font-size:.76rem;letter-spacing:-.01em}}
+/* very small phones: one machine per line instead of two squeezed cards */
+@media(max-width:359px){.mgroup .machines{grid-template-columns:minmax(0,1fr)}.mcard .pk-tabs label{font-size:.88rem}.pb-main,.pb-alt{min-width:0}.pb-main{padding:20px 16px}}
+.btn{text-align:center}
+@media(max-width:1023px){.hero-photo::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(238,245,251,.55) 9%,rgba(238,245,251,0) 24%)}}
+.crumb{gap:0 6px;align-items:center;padding-top:8px}
+.crumb a{display:inline-flex;align-items:center;min-height:44px}
+.wp-n{color:#8cc4ea}
+.wp-rail li.on{background:#5bafd6}
+.c-out .btn{margin-top:18px}
+.c-vs+.btn{margin-top:0}
+.vous .link{display:table}
