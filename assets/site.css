@@ -655,3 +655,16 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 .rv-who b{color:var(--ink);font-weight:600}
 .rv-tag{align-self:flex-start;font-size:.72rem;font-weight:700;color:#c85a3a;border:1px solid #c85a3a;border-radius:6px;padding:2px 7px}
 @media(min-width:900px){#avis .pdp-body{max-width:none}}
+
+/* ── Wave + Orange Money logos (partials/pay.html, 2026-12-23): next to prices, buttons and in the footer ── */
+.pay-logos{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;vertical-align:middle}
+.pay-m{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--ink);white-space:nowrap}
+.pay-m img{width:28px;height:28px;flex:none}
+.pay-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;font-size:.92rem;color:var(--muted);max-width:none;margin:14px 0}
+.hero-proof .pay-logos{margin:2px 0}
+.hero-proof .pay-m img{width:24px;height:24px}
+.pb-main .pay-line{margin:14px 0 0}
+.foot-pay{margin-top:28px;font-size:.92rem;color:rgba(241,246,251,.8)}
+.foot-pay p{display:flex;flex-wrap:wrap;align-items:center;gap:8px 9px;max-width:none}
+.foot-pay .pay-m{color:#fff}
+.zones{margin-top:26px}
