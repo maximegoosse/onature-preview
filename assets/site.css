@@ -100,19 +100,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .door i{font-style:normal;color:var(--accent);font-size:1.3rem}
 @media(hover:hover){.door:hover{border-color:var(--accent)}}
 
-/* ── stat band ── */
-.marquee{background:var(--ink);overflow:hidden;padding:30px 0;white-space:nowrap}
-.marquee-track{display:inline-flex;animation:marquee 40s linear infinite}
-.marquee span{font-family:var(--display);font-weight:500;font-size:1.5rem;letter-spacing:-.02em;color:#fff;padding:0 1.3rem}
-.marquee span.sep{color:var(--accent-l);padding:0 .2rem}
-@keyframes marquee{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.marquee{overflow-x:auto}}
-
 /* ── élimine ── */
 .elim-body{display:grid;gap:36px}
 .elim-points{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;margin-top:22px}
-.elim-ico{width:36px;height:36px;border-radius:10px;background:var(--tint);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:8px}
-.elim-ico svg{width:19px;height:19px}
 .elim-points h3{font-size:1rem;margin-bottom:4px}
 .elim-points p{font-size:.84rem;color:var(--muted);line-height:1.5}
 .elim-img{width:100%;border-radius:var(--r)}
@@ -235,7 +225,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   .hero.flip .hero-photo{left:auto;right:0}
   .hero.flip .hero-photo .ph{padding:0 0 0 18%}
   .hero.flip .hero-photo::after{background:linear-gradient(270deg,rgba(238,245,251,0) 72%,var(--bg))}
-  .marquee span{font-size:2.2rem}
   .elim-body{grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
   .prod{grid-template-columns:1fr 1fr;gap:64px}
   .prod .ph{justify-self:end}
@@ -377,13 +366,6 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 
 /* Anonymised proof band (client names only after written consent) */
 .proof-band{border-top:1px solid var(--line);padding:16px 0 20px}
-.pb-in{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
-.pb-t{font-size:.86rem;font-weight:600;color:var(--muted)}
-.pb-list{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.95rem}
-.pb-list li{position:relative}
-.pb-list li+li::before{content:"·";position:absolute;left:-12px;color:var(--accent)}
-.pb-list b{font-weight:700}
-@media(max-width:600px){.pb-in{display:block}.pb-t{margin-bottom:4px}.pb-list{display:grid;gap:2px}.pb-list li+li::before{content:none}}
 /* Ad landing header: logo + WhatsApp only */
 .nav-min .nav-top{grid-template-columns:1fr auto;grid-template-areas:"brand cta";min-height:64px}
 /* Purchase cards: the maintenance line stands out on its own */
@@ -733,3 +715,54 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 /* desktop: hero photo starts a little further right, so buttons never sit on it */
 @media(min-width:1024px){.hero.flip .hero-photo{width:54%}}
 @media(max-width:389px){.btn{font-size:.9rem;padding:15px 10px}}
+
+/* ── Design pass 2026-12-26: fewer boxes, more type (DESIGN.md §4) ── */
+/* home headline: one idea per line */
+.h1-home span{display:block}
+@media(min-width:1200px){.h1-home{width:max-content;max-width:none}}
+@media(max-width:374px){.hero .h1-home{font-size:2.25rem}}
+/* doors: one panel with three rows, no box inside a box */
+.hero .doors{gap:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.hero .door{border:0;border-radius:0;padding:12px 18px 12px 12px;transition:background .2s var(--ease)}
+.hero .door+.door{border-top:1px solid var(--line)}
+.hero .door-img{border:0}
+.hero .door-ico{background:none}
+.door div>span{display:block;line-height:1.4;margin-top:3px}
+.hero .door:focus-visible{outline-offset:-3px}
+@media(hover:hover){.hero .door:hover{background:var(--bg)}}
+/* proof: one sentence */
+.pb-line{max-width:none;font-size:.98rem;line-height:1.5;color:var(--muted)}
+.pb-line b{color:var(--ink)}
+/* three facts, readable at once, nothing moves */
+.facts{background:var(--ink);color:#fff;padding:34px 0}
+.facts ul{list-style:none;display:grid}
+.facts li{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.25;letter-spacing:-.015em;padding:16px 0;text-wrap:balance}
+.facts li+li{border-top:1px solid rgba(241,246,251,.18)}
+@media(min-width:768px){.facts{padding:48px 0}.facts ul{grid-template-columns:1.25fr 1fr 1fr;gap:44px}.facts li{padding:0;font-size:1.45rem}.facts li+li{border-top:0}}
+@media(min-width:1024px){.facts li{font-size:1.75rem}}
+/* what the filter removes: the name, then why it matters */
+.elim-points{grid-template-columns:1fr;gap:0;margin-top:26px}
+.elim-points>div{padding:16px 0;border-top:1px solid var(--line)}
+.elim-points h3{font-size:1.25rem;margin-bottom:4px}
+.elim-points p{font-size:.98rem}
+@media(min-width:600px){.elim-points>div{display:grid;grid-template-columns:11.5rem 1fr;gap:20px;align-items:baseline}.elim-points h3{margin:0}}
+/* steps: plain number, title and text on one left edge */
+.how3 li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-content:start}
+.how3 figure{grid-column:1/-1}
+.how3-t{display:contents}
+.how3-n{width:auto;height:auto;border:0;border-radius:0;display:block;font-weight:500;font-size:2.5rem;line-height:.9;grid-row:2/span 2;min-width:1.5rem}
+.how3 h3{margin-bottom:6px}
+.how3 li>p{grid-column:2}
+/* section titles step up on wide screens */
+@media(min-width:1024px){h2{font-size:clamp(2.6rem,3.6vw,3.2rem)}}
+/* water type on product pages: a plain label */
+.pdp-cat{text-transform:none;letter-spacing:0;font-size:.98rem;font-weight:600;color:var(--accent-h)}
+
+/* ── Launch pass 2026-12-26 ── */
+/* hotel hero: drawn cutaway instead of an empty photo box */
+.hotel-draw{display:block;width:100%;height:auto;aspect-ratio:5/4}
+.hotel-draw text{font-family:var(--body);font-weight:600;font-size:23px;fill:var(--ink)}
+@media(min-width:1024px){.hotel-draw{height:100%;aspect-ratio:auto}}
+@media(min-width:1024px){.hd-palm{display:none}}
+/* small laptops: the drawn hotel stops before the headline */
+@media(min-width:1024px) and (max-width:1399px){.hero .hero-drawn{width:45%;background:var(--tint);display:flex;align-items:flex-end}.hero-drawn .hotel-draw{height:auto;aspect-ratio:618/608}.hero .hero-drawn::after{background:linear-gradient(90deg,rgba(238,245,251,0) 97%,var(--bg))}}

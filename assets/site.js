@@ -10,13 +10,6 @@
     onScroll();
   }
 
-  // Stat band: duplicate the items once so the loop is seamless
-  var track = document.querySelector('.marquee-track');
-  if (track) {
-    var copy = track.innerHTML;
-    track.insertAdjacentHTML('beforeend', copy.replace(/<span/g, '<span aria-hidden="true"'));
-  }
-
   // Prices: Abonnement / Achat toggle (without JS both groups are shown)
   document.querySelectorAll('[data-toggle]').forEach(function (box) {
     var btns = box.querySelectorAll('button[data-show]');
@@ -30,32 +23,41 @@
     show(btns[0].getAttribute('data-show'));
   });
 
-  // Bottled-water calculator
+  // Household water calculator: sachets (per day), bottle packs and bonbonnes (per month)
   var calc = document.getElementById('calc');
   if (calc) {
-    var t = document.getElementById('c-type'), pr = document.getElementById('c-price'), pk = document.getElementById('c-packs');
-    var err = document.getElementById('c-err'), waBtn = document.getElementById('c-wa');
+    var el = function (id) { return document.getElementById(id); };
+    var t = el('c-type'), pr = el('c-price'), pk = el('c-packs'), err = el('c-err');
     var monthly = Number(calc.getAttribute('data-monthly'));
-    var nf = function (n) { return Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g, ' '); };
-    var set = function (id, txt) { document.getElementById(id).textContent = txt; };
-    var update = function () {
-      var v = t.value.split('|'), perPack = +v[0], grams = +v[1];
-      var price = parseFloat(pr.value), packs = parseFloat(pk.value);
-      var ok = price > 0 && packs > 0;
-      err.hidden = ok || (!pr.value && !pk.value);
-      if (!ok) return;
-      var m = price * packs, bottles = packs * perPack * 12, kg = bottles * grams / 1000;
-      set('c-month', nf(m) + ' FCFA / mois');
-      set('c-year', 'soit ' + nf(m * 12) + ' FCFA par an');
-      set('c-bottles', nf(bottles) + ' bouteilles / an');
-      set('c-kg', 'soit environ ' + nf(kg) + ' kg de plastique');
-      set('c-vs', m > monthly
-        ? 'Avec O’Nature Pure : ' + nf(monthly) + ' FCFA par mois. Vous économisez ' + nf(m - monthly) + ' FCFA chaque mois, et zéro bouteille.'
-        : 'Avec O’Nature Pure : ' + nf(monthly) + ' FCFA par mois, de l’eau pure à volonté pour toute la famille, sans porter de packs, zéro bouteille.');
-      if (waBtn) waBtn.href = 'https://wa.me/2250508256791?text=' + encodeURIComponent(
-        'Bonjour, j’achète ' + packs + ' packs d’eau par mois (environ ' + nf(m) + ' FCFA). Je voudrais le filtre O’Nature Pure à la maison.\nJ’habite à : ');
+    var nf = function (n) { return Math.round(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' '); };
+    var set = function (id, txt) { el(id).textContent = txt; };
+    var LABELS = {
+      sachet: ['Prix d’un sachet (FCFA)', 'Sachets achetés par jour, pour toute la famille'],
+      pack: ['Prix d’un pack (FCFA)', 'Packs achetés par mois'],
+      bonbonne: ['Prix d’une bonbonne (FCFA)', 'Bonbonnes achetées par mois']
     };
-    [t, pr, pk].forEach(function (el) { el.addEventListener('input', update); el.addEventListener('change', update); });
+    var update = function () {
+      var v = t.value.split('|'), mode = v[0], units = +v[1], grams = +v[2];
+      set('c-price-l', LABELS[mode][0]); set('c-packs-l', LABELS[mode][1]);
+      el('c-note').hidden = mode !== 'pack';
+      var price = parseFloat(pr.value), qty = parseFloat(pk.value), ok = price > 0 && qty > 0;
+      err.hidden = ok || (!pr.value && !pk.value);
+      el('c-extra').hidden = !ok;
+      if (!ok) { set('c-month', '— FCFA / mois'); set('c-year', 'Remplissez les deux champs.'); set('c-vs', 'Avec O’Nature : ' + nf(monthly) + ' FCFA par mois, de l’eau pure à volonté pour toute la famille.'); return; }
+      var perMonth = mode === 'sachet' ? qty * 30 : qty, m = price * perMonth, n = perMonth * 12 * units;
+      set('c-month', nf(m) + ' FCFA / mois');
+      set('c-year', 'soit ' + nf(m * 12) + ' FCFA par an');
+      if (mode === 'bonbonne') {
+        set('c-extra-l', 'Et vous portez'); set('c-bottles', nf(qty * 19) + ' kg / mois'); set('c-kg', 'environ 19 kg d’eau par bonbonne');
+      } else {
+        set('c-extra-l', 'Et vous jetez'); set('c-bottles', nf(n) + (mode === 'sachet' ? ' sachets / an' : ' bouteilles / an'));
+        set('c-kg', grams ? 'soit environ ' + nf(n * grams / 1000) + ' kg de plastique' : '');
+      }
+      set('c-vs', 'Avec O’Nature : ' + nf(monthly) + ' FCFA par mois, de l’eau pure à volonté.' + (m > monthly ? ' Vous économisez ' + nf(m - monthly) + ' FCFA chaque mois.' : ' Rien à acheter, rien à porter.'));
+    };
+    t.addEventListener('change', function () { pr.value = ''; pk.value = ''; update(); });
+    [pr, pk].forEach(function (x) { x.addEventListener('input', update); });
+    update();
   }
 })();
 
