@@ -713,3 +713,23 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 /* Product descriptions */
 .pdp-body .pdp-lead{font-size:1.2rem;font-weight:600;line-height:1.4;color:var(--ink);margin:0 0 14px}
 #description .pdp-body>p:not(.pdp-lead){margin:0 0 12px;line-height:1.6}
+
+/* ── Review fixes 2026-12-26 ── */
+/* phones: the sticky header already shows WhatsApp, so no second floating button over the text */
+@media(max-width:767px){.fab{display:none}}
+/* tablets: the header button no longer touches the top of the screen */
+@media(min-width:768px) and (max-width:1199px){.nav-top{padding-top:8px}}
+/* desktop: the hero text starts on the same line as the logo and the sections */
+@media(min-width:1024px){.wrap.hero-grid{padding-left:40px;padding-right:40px}}
+/* small blue text on the light blue bands: darker blue, contrast above 4.5:1 */
+.tint .how3-n,.tint .link,.note-box .link,.ph b{color:var(--accent-h)}
+.tint .how3-n{border-color:var(--accent-h)}
+/* phones: water story without the empty screens */
+@media(max-width:767px){.js .wp-step{min-height:0;padding:26px 0}}
+/* phones: Abonnement / Achat never under 13px */
+@media(min-width:360px) and (max-width:600px){.mcard .pk-tabs{grid-template-columns:auto 1fr;padding:1px}.mcard .pk-tabs label{font-size:.82rem;letter-spacing:-.015em;padding:7px 5px}}
+/* phones: WhatsApp buttons (icon + label) stay on one line */
+@media(max-width:767px){.btn{padding:15px 12px;font-size:.96rem;gap:8px}.btn svg{width:20px;height:20px}}
+/* desktop: hero photo starts a little further right, so buttons never sit on it */
+@media(min-width:1024px){.hero.flip .hero-photo{width:54%}}
+@media(max-width:389px){.btn{font-size:.9rem;padding:15px 10px}}
