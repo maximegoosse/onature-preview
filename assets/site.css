@@ -365,7 +365,6 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 .ck .link,.note-box .link,.verdict .link{display:inline-block;padding:9px 0;border-bottom:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 
 /* Anonymised proof band (client names only after written consent) */
-.proof-band{border-top:1px solid var(--line);padding:16px 0 20px}
 /* Ad landing header: logo + WhatsApp only */
 .nav-min .nav-top{grid-template-columns:1fr auto;grid-template-areas:"brand cta";min-height:64px}
 /* Purchase cards: the maintenance line stands out on its own */
@@ -731,8 +730,6 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 .hero .door:focus-visible{outline-offset:-3px}
 @media(hover:hover){.hero .door:hover{background:var(--bg)}}
 /* proof: one sentence */
-.pb-line{max-width:none;font-size:.98rem;line-height:1.5;color:var(--muted)}
-.pb-line b{color:var(--ink)}
 /* what the filter removes: the name, then why it matters */
 .elim-points{grid-template-columns:1fr;gap:0;margin-top:26px}
 .elim-points>div{padding:16px 0;border-top:1px solid var(--line)}
@@ -791,3 +788,10 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 .cmp .from{font-weight:400;color:var(--muted);font-size:.88rem}
 @media(max-width:420px){.cmp .from{display:block;line-height:1.2}.cmp th,.cmp td{padding-left:8px}}
 .article-card h2 span{color:inherit;font-weight:inherit;padding:0}
+
+/* client line: its own solid band, so the next topic clearly starts after it (Maxime 2026-12-26) */
+.proof-band{background:var(--accent);border:0;padding:26px 0}
+.proof-band .pb-line{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.35;letter-spacing:-.015em;color:#fff;max-width:none;text-wrap:balance}
+.proof-band .pb-line b{font-weight:700;color:#fff}
+@media(min-width:768px){.proof-band{padding:34px 0}.proof-band .pb-line{font-size:1.6rem}}
+@media(min-width:1200px){.proof-band .pb-line{font-size:1.45rem;white-space:nowrap}}
