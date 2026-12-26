@@ -766,3 +766,35 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 @media(min-width:1024px){.hd-palm{display:none}}
 /* small laptops: the drawn hotel stops before the headline */
 @media(min-width:1024px) and (max-width:1399px){.hero .hero-drawn{width:45%;background:var(--tint);display:flex;align-items:flex-end}.hero-drawn .hotel-draw{height:auto;aspect-ratio:618/608}.hero .hero-drawn::after{background:linear-gradient(90deg,rgba(238,245,251,0) 97%,var(--bg))}}
+
+/* ── Guides and questions 2026-12-26 (SEO/AEO pass) ── */
+.prose .lead{font-size:1.2rem;line-height:1.55;color:var(--ink);margin-bottom:18px}
+.cmp{width:100%;border-collapse:collapse;margin:14px 0 20px;font-variant-numeric:tabular-nums}
+.cmp caption{text-align:left;color:var(--muted);font-size:.9rem;padding-bottom:8px}
+.cmp th,.cmp td{text-align:right;vertical-align:top;padding:13px 0 13px 12px;border-top:1px solid var(--line)}
+.cmp th:first-child{text-align:left;padding-left:0}
+.cmp thead th{font-size:.86rem;font-weight:600;color:var(--muted);line-height:1.35;vertical-align:bottom;border-top:0;padding-top:4px}
+.cmp td{white-space:nowrap;font-weight:600}
+.cmp tbody th span{display:block;font-weight:400;font-size:.88rem;color:var(--muted);line-height:1.4;margin-top:2px}
+.src{font-size:.88rem;color:var(--muted);margin-top:26px}
+.src a{color:inherit}
+.more{margin-top:44px;border-top:1px solid var(--line);padding-top:6px}
+.more h2{margin:22px 0 6px}
+.more a{display:block;padding:12px 0;border-top:1px solid var(--line);color:var(--accent);font-weight:600;text-decoration:none}
+.more h2+a{border-top:0}
+/* home: four questions, answered on the spot */
+.qrows{margin-top:26px}
+.qrows>div{padding:20px 0;border-top:1px solid #bcd6ea}
+.qrows h3{font-size:1.25rem;line-height:1.25;margin-bottom:6px}
+.qrows a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--accent)}
+.qrows p{max-width:56ch}
+@media(hover:hover){.qrows a:hover,.more a:hover{color:var(--accent);text-decoration:underline}}
+@media(min-width:900px){.qrows>div{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:baseline}.qrows h3{font-size:1.45rem;margin:0}}
+/* guides page: one lead guide, then two by two */
+.article-card div{display:grid;gap:8px;align-content:start}
+@media(min-width:768px){.articles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .article-lead{grid-column:1/-1;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center;padding:14px}
+  .article-lead div{align-content:center;padding-right:18px}.article-lead h2{font-size:clamp(1.6rem,2.8vw,2.2rem)}.article-lead p{font-size:1.05rem}}
+.cmp .from{font-weight:400;color:var(--muted);font-size:.88rem}
+@media(max-width:420px){.cmp .from{display:block;line-height:1.2}.cmp th,.cmp td{padding-left:8px}}
+.article-card h2 span{color:inherit;font-weight:inherit;padding:0}
