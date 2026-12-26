@@ -135,7 +135,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .c-big.plastic{color:var(--accent)}
 .c-vs{border-left:3px solid var(--accent);padding:6px 0 6px 13px;margin:20px 0;max-width:none}
 .c-out .btn{width:100%}
-.c-note{font-size:.76rem;margin-top:10px}
 .proof-vid{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;margin-top:34px;max-width:440px}
 .proof-vid .ph{padding:8px;border-radius:12px}
 .proof-vid .ph svg{width:24px;height:24px}
@@ -298,7 +297,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .badge{font-size:.8rem}
 .ph small{font-size:.8rem}
 .ph b{font-size:.84rem}
-.c-note{font-size:.8rem}
 .proof-vid .ph b,.door .ph b,.mach .ph b{font-size:.78rem}
 /* desktop nav targets */
 .brand{min-height:44px}
