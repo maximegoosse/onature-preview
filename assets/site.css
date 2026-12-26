@@ -733,13 +733,6 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 /* proof: one sentence */
 .pb-line{max-width:none;font-size:.98rem;line-height:1.5;color:var(--muted)}
 .pb-line b{color:var(--ink)}
-/* three facts, readable at once, nothing moves */
-.facts{background:var(--ink);color:#fff;padding:34px 0}
-.facts ul{list-style:none;display:grid}
-.facts li{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.25;letter-spacing:-.015em;padding:16px 0;text-wrap:balance}
-.facts li+li{border-top:1px solid rgba(241,246,251,.18)}
-@media(min-width:768px){.facts{padding:48px 0}.facts ul{grid-template-columns:1.25fr 1fr 1fr;gap:44px}.facts li{padding:0;font-size:1.45rem}.facts li+li{border-top:0}}
-@media(min-width:1024px){.facts li{font-size:1.75rem}}
 /* what the filter removes: the name, then why it matters */
 .elim-points{grid-template-columns:1fr;gap:0;margin-top:26px}
 .elim-points>div{padding:16px 0;border-top:1px solid var(--line)}
