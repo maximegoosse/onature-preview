@@ -159,6 +159,7 @@
     ref = (q.get('ref') || q.get('utm_campaign') || '').replace(/[^\w\- ]/g, '').slice(0, 40);
     if (ref) sessionStorage.setItem('on_ref', ref); else ref = sessionStorage.getItem('on_ref') || '';
   } catch (e) {}
+  document.addEventListener('on:lead', function () { contact('form_sent', '', ref); }); // the fact only, never the form content
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
@@ -174,6 +175,54 @@
     }
     contact(isWa ? 'whatsapp_click' : 'phone_click', offer, ref);
   }, true);
+})();
+
+// Contact page: "Être recontacté". Second choice after WhatsApp; not an order. Sends to the Google Sheet (tools/formulaire-apps-script.gs).
+(function () {
+  var form = document.getElementById('demande');
+  if (!form) return;
+  form.hidden = false;
+  var err = form.querySelector('.lead-err'), btn = form.querySelector('button[type=submit]'), f = form.elements, demo = !!form.dataset.demo;
+  function fail(msg, field) {
+    err.textContent = msg; err.hidden = false;
+    if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+  }
+  function phoneOk(v) {
+    var n = v.replace(/\D/g, ''), abroad = /^\s*(\+|00)/.test(v);
+    return abroad ? n.length >= 8 && n.length <= 15 : n.length === 10 || (n.length === 13 && n.indexOf('225') === 0);
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    err.hidden = true;
+    ['nom', 'telephone', 'commune', 'profil'].forEach(function (k) { f[k].removeAttribute('aria-invalid'); });
+    if (!f.nom.value.trim()) return fail('Indiquez votre nom.', f.nom);
+    if (!phoneOk(f.telephone.value)) return fail('Vérifiez votre numéro : 10 chiffres, ou +indicatif depuis un autre pays.', f.telephone);
+    if (!f.commune.value.trim()) return fail('Indiquez votre commune.', f.commune);
+    if (!f.profil.value) return fail('Choisissez maison, entreprise ou hôtel.', f.profil);
+    var body = new URLSearchParams();
+    ['nom', 'telephone', 'commune', 'profil', 'site'].forEach(function (k) { body.set(k, f[k].value.trim()); });
+    try { body.set('ref', sessionStorage.getItem('on_ref') || ''); } catch (x) {}
+    btn.disabled = true; btn.textContent = 'Envoi en cours…';
+    var stop = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (stop) stop.abort(); }, 25000);
+    var sent = demo ? Promise.resolve({ ok: true })
+      : fetch(form.dataset.endpoint, { method: 'POST', body: body, signal: stop ? stop.signal : undefined }).then(function (r) { return r.json(); });
+    sent.then(function (r) {
+      if (!r || !r.ok) throw new Error('refused');
+      var ok = document.createElement('div');
+      ok.className = 'lead-form lead-ok'; ok.tabIndex = -1; ok.setAttribute('role', 'status');
+      ok.innerHTML = '<h2>Merci, c\'est bien reçu.</h2><p>Nous vous recontactons sur WhatsApp ou par téléphone.</p>' + (demo ? '<p><b>Page de test\u00a0: rien n\'a été envoyé.</b></p>' : '');
+      form.replaceWith(ok); ok.focus();
+      document.dispatchEvent(new CustomEvent('on:lead'));
+    }).catch(function () { // never let a request disappear in silence: offer WhatsApp with the text ready
+      btn.disabled = false; btn.textContent = 'Être recontacté';
+      fail('L\'envoi n\'a pas marché. ');
+      var a = document.createElement('a');
+      a.className = 'link'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Envoyer sur WhatsApp';
+      a.href = 'https://wa.me/2250508256791?text=' + encodeURIComponent('Bonjour O\'Nature, je voudrais être recontacté.\nNom : ' + f.nom.value.trim() + '\nCommune : ' + f.commune.value.trim() + '\nPour : ' + f.profil.value);
+      err.appendChild(a);
+    }).then(function () { clearTimeout(timer); });
+  });
 })();
 
 // Home: "Le parcours de l'eau" (scroll story). Without JS the glass shows clean water and the steps read as a list.
