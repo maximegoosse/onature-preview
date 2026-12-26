@@ -81,17 +81,84 @@
   [n, p].forEach(function (el) { el.addEventListener('input', update); });
 })();
 
-/* Click tracking + campaign reference.
-   - every WhatsApp / phone click pushes {event, page, offer} to dataLayer, and fbq('track','Contact') once the Meta Pixel exists
-   - ?ref=X or ?utm_campaign=X is remembered for the visit and added to every WhatsApp message (" · réf : X", after the first sentence) */
+/* Tracking (Google Analytics, Google Ads, Meta Pixel), cookie choice and campaign reference.
+   - codes come from tracking.json through <meta name="on-track">; without it: no banner, no cookie, nothing sent
+   - nothing loads from Google or Meta before "Accepter"; codes work on onature-abidjan.com only
+   - data-demo (test link): the banner works, events only go to the browser console
+   - ?ref=X or ?utm_campaign=X is remembered for the visit and added to every WhatsApp message (" · réf : X", after the first sentence)
+   - never send the WhatsApp link or text: it can hold the calculator figures (the privacy page promises it) */
 (function () {
+  var KEY = 'on_cookies', meta = document.querySelector('meta[name="on-track"]'), d = meta ? meta.dataset : null;
+  var demo = !!(d && d.demo), live = !!(d && !demo && /(^|\.)onature-abidjan\.com$/.test(location.hostname)), started = false, choice = null;
+  function save(v) { choice = v; try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
+  try { choice = localStorage.getItem(KEY); } catch (e) {}
+
+  function load(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
+  function start() {
+    if (started) return;
+    started = true;
+    if (demo) { console.info('[suivi démo] page_view', location.pathname); return; }
+    if (d.ga4 || d.ads) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      if (d.ga4) window.gtag('config', d.ga4);
+      if (d.ads) window.gtag('config', d.ads);
+      load('https://www.googletagmanager.com/gtag/js?id=' + (d.ga4 || d.ads));
+    }
+    if (d.pixel) {
+      var f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
+      window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+      load('https://connect.facebook.net/en_US/fbevents.js');
+      f('set', 'autoConfig', false, d.pixel); // no automatic reading of buttons and page text
+      f('init', d.pixel);
+      f('track', 'PageView');
+    }
+  }
+  function contact(kind, offer, ref) {
+    if (!started) return;
+    var p = { page_path: location.pathname, offer: offer, campaign_ref: ref };
+    if (demo) { console.info('[suivi démo] ' + kind, JSON.stringify(p)); return; }
+    if (d.ga4) window.gtag('event', kind, { send_to: d.ga4, page_path: p.page_path, offer: offer, campaign_ref: ref });
+    if (d.ads && d.label && kind === 'whatsapp_click') window.gtag('event', 'conversion', { send_to: d.ads + '/' + d.label });
+    if (d.pixel) window.fbq('track', 'Contact', { content_name: offer || location.pathname, content_category: kind });
+  }
+
+  function ask() {
+    if (document.querySelector('.cookie-box')) return;
+    var box = document.createElement('section'), priv = document.querySelector('.foot-legal a[href*="confidentialite"]');
+    box.className = 'cookie-box';
+    box.setAttribute('aria-label', 'Choix des cookies');
+    box.innerHTML = '<p>Acceptez-vous des cookies Google et Meta pour mesurer nos publicités\u00a0? <a class="link">En savoir plus</a></p>' +
+      '<div class="cookie-btns"><button type="button" class="btn btn-out" data-v="non">Refuser</button><button type="button" class="btn" data-v="oui">Accepter</button></div>';
+    if (priv) box.querySelector('a').href = priv.getAttribute('href') + '#cookies';
+    box.addEventListener('click', function (e) {
+      var v = e.target.getAttribute('data-v');
+      if (!v) return;
+      save(v); box.remove();
+      if (v === 'oui') start();
+    });
+    document.body.appendChild(box);
+  }
+  if (demo || live) {
+    if (choice === 'oui') start(); else if (choice !== 'non') ask();
+    var reset = document.querySelector('[data-cookies]');
+    if (reset) reset.addEventListener('click', function () {
+      save(null);
+      document.cookie.split(';').forEach(function (c) { // forget the Google and Meta cookies already set
+        var n = c.split('=')[0].trim();
+        if (/^(_ga|_gid|_gcl|_fbp|_fbc)/.test(n)) ['', '; domain=.onature-abidjan.com'].forEach(function (dom) { document.cookie = n + '=; Max-Age=0; path=/' + dom; });
+      });
+      location.reload();
+    });
+  }
+
   var ref = '';
   try {
     var q = new URLSearchParams(location.search);
     ref = (q.get('ref') || q.get('utm_campaign') || '').replace(/[^\w\- ]/g, '').slice(0, 40);
     if (ref) sessionStorage.setItem('on_ref', ref); else ref = sessionStorage.getItem('on_ref') || '';
   } catch (e) {}
-  window.dataLayer = window.dataLayer || [];
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
@@ -105,8 +172,7 @@
       if (href.indexOf('?text=') === -1) href += '?text=' + encodeURIComponent('Bonjour');
       a.setAttribute('href', nl > -1 ? href.slice(0, nl) + tag + href.slice(nl) : href + tag);
     }
-    window.dataLayer.push({ event: isWa ? 'whatsapp_click' : 'phone_click', page: location.pathname, offer: offer, ref: ref });
-    if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { content_name: offer || location.pathname });
+    contact(isWa ? 'whatsapp_click' : 'phone_click', offer, ref);
   }, true);
 })();
 

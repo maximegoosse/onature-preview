@@ -794,3 +794,11 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 .proof-band .pb-line b{font-weight:700;color:#fff}
 @media(min-width:768px){.proof-band{padding:34px 0}.proof-band .pb-line{font-size:1.6rem}}
 @media(min-width:1200px){.proof-band .pb-line{font-size:1.45rem;white-space:nowrap}}
+
+/* ── cookie choice (only when tracking.json holds a code, or on the test link) ── */
+.cookie-box{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 4px 16px rgba(11,37,64,.2);padding:14px 16px;font-size:.95rem;line-height:1.45}
+.cookie-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cookie-box .btn{min-height:46px;padding:10px 12px;font-size:.95rem;font-family:inherit;cursor:pointer}
+.cookie-reset{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:6px 0;text-decoration:underline;cursor:pointer}
+@media(min-width:768px){.cookie-box{left:auto;right:16px;width:400px;bottom:86px}} /* above the floating WhatsApp button */
+@media print{.cookie-box{display:none}}
