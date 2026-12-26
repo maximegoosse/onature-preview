@@ -80,7 +80,11 @@
   var update = function () {
     var count = parseFloat(n.value), price = parseFloat(p.value), ok = count > 0 && price > 0;
     err.hidden = ok || (!n.value && !p.value);
-    if (!ok) return;
+    if (!ok) {  // a field was emptied: never leave an old result (or an old WhatsApp text) on screen
+      Object.keys(init).forEach(function (id) { set(id, init[id]); });
+      wa.href = wa0;
+      return;
+    }
     var m = count * price;
     set('j-month', nf(m) + ' FCFA / mois');
     set('j-year', 'soit ' + nf(m * 12) + ' FCFA par an');
@@ -88,6 +92,8 @@
     set('j-save', m > 60000 ? 'Soit jusqu’à ' + nf(m - 60000) + ' FCFA d’économie par mois, entretien inclus.' : 'Installation, entretien et cartouches inclus. Plus rien à porter.');
     wa.href = 'https://wa.me/2250508256791?text=' + encodeURIComponent('Bonjour, nous achetons ' + count + ' bonbonnes par mois (environ ' + nf(m) + ' FCFA). Je voudrais un devis fontaine pour mon entreprise.\nEntreprise : \nCommune : \nNombre de personnes : ');
   };
+  var init = {}, wa0 = wa.href;
+  ['j-month', 'j-year', 'j-kg', 'j-save'].forEach(function (id) { init[id] = document.getElementById(id).textContent; });
   [n, p].forEach(function (el) { el.addEventListener('input', update); });
 })();
 

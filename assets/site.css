@@ -344,7 +344,7 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 .prose .note-box{background:var(--tint);border-radius:12px;padding:16px 18px;margin:20px 0}
 .meta-line{font-size:.9rem;color:var(--muted);margin-bottom:6px}
 .articles{display:grid;gap:16px;margin-top:28px}
-.article-card{display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 14px 20px;text-decoration:none}
+.article-card{display:grid;gap:10px;align-content:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 14px 20px;text-decoration:none}
 .article-card .ph{aspect-ratio:16/9;padding:12px}
 .article-card h2{margin:0;letter-spacing:-.02em;font-size:1.25rem;padding:0 6px}
 .article-card p{color:var(--muted);font-size:.95rem;padding:0 6px}
@@ -362,7 +362,8 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 }
 .split>*,.paths>*,.articles>*{min-width:0}
 /* links inside lists and boxes: easier to tap on phones */
-.ck .link,.note-box .link,.verdict .link{display:inline-block;padding:9px 0;border-bottom:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.note-box .link{display:inline;text-decoration:underline;text-underline-offset:3px;border-bottom:0;padding:6px 0}
+.ck .link,.verdict .link{display:inline-block;padding:9px 0;border-bottom:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 
 /* Anonymised proof band (client names only after written consent) */
 /* Ad landing header: logo + WhatsApp only */
