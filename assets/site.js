@@ -23,7 +23,8 @@
     show(btns[0].getAttribute('data-show'));
   });
 
-  // Household water calculator: price of a pack x packs per month (Maxime 2026-12-26: nothing else to choose)
+  // Household water calculator: price of a pack x packs per WEEK, result per month
+  // (Maxime 2026-12-27). Month = 52 weeks / 12, not 4 weeks, so month and year agree.
   var calc = document.getElementById('calc');
   if (calc) {
     var el = function (id) { return document.getElementById(id); };
@@ -35,9 +36,9 @@
       var price = parseFloat(pr.value), qty = parseFloat(pk.value), ok = price > 0 && qty > 0;
       err.hidden = ok || (!pr.value && !pk.value);
       if (!ok) { set('c-month', '— FCFA / mois'); set('c-year', 'Remplissez les deux champs.'); set('c-vs', 'Avec O’Nature : ' + nf(monthly) + ' FCFA par mois, de l’eau pure à volonté pour toute la famille.'); return; }
-      var m = price * qty;
+      var year = price * qty * 52, m = Math.round(year / 12);
       set('c-month', nf(m) + ' FCFA / mois');
-      set('c-year', 'soit ' + nf(m * 12) + ' FCFA par an');
+      set('c-year', 'soit ' + nf(year) + ' FCFA par an');
       set('c-vs', 'Avec O’Nature : ' + nf(monthly) + ' FCFA par mois, de l’eau pure à volonté.' + (m > monthly ? ' Vous économisez ' + nf(m - monthly) + ' FCFA chaque mois.' : ' Rien à acheter, rien à porter.'));
     };
     [pr, pk].forEach(function (x) { x.addEventListener('input', update); });
