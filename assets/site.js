@@ -132,8 +132,8 @@
     var box = document.createElement('section'), priv = document.querySelector('.foot-legal a[href*="confidentialite"]');
     box.className = 'cookie-box';
     box.setAttribute('aria-label', 'Choix des cookies');
-    box.innerHTML = '<p><b>Aidez-nous à améliorer ce site.</b><br>' + (pub ? 'Des cookies Google et Meta mesurent les visites et nos publicités.' : 'Des cookies Google comptent les visites.') +
-      ' C\'est OK pour vous\u00a0? <a class="link">En savoir plus</a></p>' +
+    box.innerHTML = '<p><b>Un meilleur site, grâce à vous.</b><br>' + (pub ? 'Des cookies Google et Meta nous aident à l\'améliorer et à mesurer nos publicités.' : 'Des cookies Google nous aident à l\'améliorer.') +
+      ' Vous pouvez changer d\'avis à tout moment. <a class="link">En savoir plus</a></p>' +
       '<div class="cookie-btns"><button type="button" class="btn btn-out" data-v="non">Non merci</button><button type="button" class="btn" data-v="oui">OK pour moi</button></div>';
     if (priv) box.querySelector('a').href = priv.getAttribute('href') + '#cookies';
     box.addEventListener('click', function (e) {
