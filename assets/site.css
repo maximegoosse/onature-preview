@@ -771,14 +771,7 @@ img.how-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--
 .more h2{margin:22px 0 6px}
 .more a{display:block;padding:12px 0;border-top:1px solid var(--line);color:var(--accent);font-weight:600;text-decoration:none}
 .more h2+a{border-top:0}
-/* home: four questions, answered on the spot */
-.qrows{margin-top:26px}
-.qrows>div{padding:20px 0;border-top:1px solid #bcd6ea}
-.qrows h3{font-size:1.25rem;line-height:1.25;margin-bottom:6px}
-.qrows a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--accent)}
-.qrows p{max-width:56ch}
-@media(hover:hover){.qrows a:hover,.more a:hover{color:var(--accent);text-decoration:underline}}
-@media(min-width:900px){.qrows>div{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:baseline}.qrows h3{font-size:1.45rem;margin:0}}
+@media(hover:hover){.more a:hover{color:var(--accent);text-decoration:underline}}
 /* guides page: one lead guide, then two by two */
 .article-card div{display:grid;gap:8px;align-content:start}
 @media(min-width:768px){.articles{grid-template-columns:repeat(2,minmax(0,1fr))}
