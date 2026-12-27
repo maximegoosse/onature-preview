@@ -83,13 +83,15 @@
 
 /* Tracking (Google Analytics, Google Ads, Meta Pixel), cookie choice and campaign reference.
    - codes come from tracking.json through <meta name="on-track">; without it: no banner, no cookie, nothing sent
-   - nothing loads from Google or Meta before "Accepter"; codes work on onature-abidjan.com only
+   - nothing loads from Google or Meta before "D'accord"; codes work on onature-abidjan.com only
    - data-demo (test link): the banner works, events only go to the browser console
    - ?ref=X or ?utm_campaign=X is remembered for the visit and added to every WhatsApp message (" · réf : X", after the first sentence)
    - our own events never carry the WhatsApp text; GA4 Enhanced measurement (ON, Maxime 2026-12-27) does record clicked links,
      calculator figures included: the privacy page says so, keep both in step */
 (function () {
-  var KEY = 'on_cookies', meta = document.querySelector('meta[name="on-track"]'), d = meta ? meta.dataset : null;
+  var meta = document.querySelector('meta[name="on-track"]'), d = meta ? meta.dataset : null;
+  // a yes to visit statistics is not a yes to advertising cookies: once a Google Ads or Meta code is filled in, visitors are asked again
+  var pub = !!(d && (d.ads || d.pixel)), KEY = pub ? 'on_cookies_pub' : 'on_cookies';
   var demo = !!(d && d.demo), live = !!(d && !demo && /(^|\.)onature-abidjan\.com$/.test(location.hostname)), started = false, choice = null;
   function save(v) { choice = v; try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {} }
   try { choice = localStorage.getItem(KEY); } catch (e) {}
@@ -130,8 +132,9 @@
     var box = document.createElement('section'), priv = document.querySelector('.foot-legal a[href*="confidentialite"]');
     box.className = 'cookie-box';
     box.setAttribute('aria-label', 'Choix des cookies');
-    box.innerHTML = '<p>Acceptez-vous des cookies Google et Meta pour mesurer nos publicités\u00a0? <a class="link">En savoir plus</a></p>' +
-      '<div class="cookie-btns"><button type="button" class="btn btn-out" data-v="non">Refuser</button><button type="button" class="btn" data-v="oui">Accepter</button></div>';
+    box.innerHTML = '<p>' + (pub ? 'Des cookies Google et Meta nous aident à améliorer notre site et à mesurer nos publicités.' : 'Des cookies Google nous aident à compter les visites et à améliorer notre site.') +
+      ' Vous êtes d\'accord\u00a0? <a class="link">En savoir plus</a></p>' +
+      '<div class="cookie-btns"><button type="button" class="btn btn-out" data-v="non">Non merci</button><button type="button" class="btn" data-v="oui">D\'accord</button></div>';
     if (priv) box.querySelector('a').href = priv.getAttribute('href') + '#cookies';
     box.addEventListener('click', function (e) {
       var v = e.target.getAttribute('data-v');
