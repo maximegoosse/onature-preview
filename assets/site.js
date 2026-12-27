@@ -86,7 +86,8 @@
    - nothing loads from Google or Meta before "Accepter"; codes work on onature-abidjan.com only
    - data-demo (test link): the banner works, events only go to the browser console
    - ?ref=X or ?utm_campaign=X is remembered for the visit and added to every WhatsApp message (" · réf : X", after the first sentence)
-   - never send the WhatsApp link or text: it can hold the calculator figures (the privacy page promises it) */
+   - our own events never carry the WhatsApp text; GA4 Enhanced measurement (ON, Maxime 2026-12-27) does record clicked links,
+     calculator figures included: the privacy page says so, keep both in step */
 (function () {
   var KEY = 'on_cookies', meta = document.querySelector('meta[name="on-track"]'), d = meta ? meta.dataset : null;
   var demo = !!(d && d.demo), live = !!(d && !demo && /(^|\.)onature-abidjan\.com$/.test(location.hostname)), started = false, choice = null;
